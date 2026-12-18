@@ -187,7 +187,7 @@ export function ProfileStep({
                       key={name}
                       type="button"
                       onClick={() => changeUsername(name)}
-                      className="rounded-full bg-[#f2f2f5] px-2.5 py-1 text-[#17171c] hover:bg-line"
+                      className="tap before:inset-x-0! before:-inset-y-1! rounded-full bg-[#f2f2f5] px-2.5 py-1 text-[#17171c] hover:bg-line"
                     >
                       {name}
                     </button>
@@ -204,7 +204,8 @@ export function ProfileStep({
             disabled={!complete}
             busy={busy}
             muted={Boolean(photoError)}
-            className={cx("font-medium", photo && complete && !taken && "bg-brand! hover:bg-[#4a22e0]!")}
+            medium
+            className={cx(photo && complete && !taken && "bg-brand! hover:bg-[#4a22e0]!")}
           >
             Continue
           </SubmitButton>

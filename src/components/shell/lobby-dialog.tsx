@@ -26,16 +26,16 @@ export function LobbyDialog() {
         <div className="flex items-start justify-between">
           <div>
             <h2 className="text-[18px]/[23px] font-semibold text-ink">Ready to join?</h2>
-            <p className="t13 mt-1 text-muted">
-              Check your camera and mic before you join {first}.
-            </p>
+            <p className="t13 mt-1 text-muted">Check your camera and mic before you join {first}.</p>
           </div>
           <CloseButton onClick={close} className="mt-1 text-[13px]" />
         </div>
         <div className="grid aspect-video place-items-center rounded-xl bg-ink text-night-text">
           <div className="flex flex-col items-center gap-3">
             <Avatar name={call.name} size={52} dark />
-            <p className="t12">{camera ? "Camera on" : "Camera off"} · {mic ? "Mic on" : "Mic off"}</p>
+            <p className="t12">
+              {camera ? "Camera on" : "Camera off"} · {mic ? "Mic on" : "Mic off"}
+            </p>
           </div>
         </div>
         <div className="flex gap-6">

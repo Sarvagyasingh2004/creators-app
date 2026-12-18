@@ -16,10 +16,7 @@ export function ToastBar() {
   }, [toast]);
 
   return (
-    <div
-      role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-8 z-50 flex justify-center px-4"
-    >
+    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-8 z-50 flex justify-center px-4">
       {toast && (
         <div
           key={toast.id}
@@ -29,9 +26,9 @@ export function ToastBar() {
           )}
         >
           <Icon name="Check" />
-          {toast.message}
+          <span>{toast.message}</span>
           {toast.undo && (
-            <button type="button" onClick={toast.undo} className="font-bold underline underline-offset-2">
+            <button type="button" onClick={toast.undo} className="tap font-bold underline underline-offset-2">
               Undo
             </button>
           )}

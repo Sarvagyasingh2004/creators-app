@@ -164,7 +164,9 @@ function SidePanel({
           <CloseButton onClick={onClose} className="mt-[3px] h-fit text-[16px]" />
         </div>
         {children}
-        <div className="mt-auto flex items-center justify-end gap-2.5 border-t border-line pt-4">{footer}</div>
+        <div className="mt-auto flex items-center justify-end gap-2.5 border-t border-line pt-4">
+          {footer}
+        </div>
       </div>
     </Dialog>
   );
@@ -207,15 +209,15 @@ function Detail({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-3">
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface">
-        <Icon name={icon} size={15} />
-      </span>
-      <div className="flex flex-col gap-0.5">
-        <dt className="t12 text-muted">{term}</dt>
-        <dd className="t14 font-semibold text-ink">{children}</dd>
-        {note && <dd className="text-[12px]/[17px] text-subtle">{note}</dd>}
-      </div>
+    <div className="relative flex flex-col gap-0.5 pl-11">
+      <dt className="t12 text-muted">
+        <span className="absolute top-0 left-0 grid size-8 place-items-center rounded-lg bg-surface text-body">
+          <Icon name={icon} size={15} />
+        </span>
+        {term}
+      </dt>
+      <dd className="t14 font-semibold text-ink">{children}</dd>
+      {note && <dd className="text-[12px]/[17px] text-subtle">{note}</dd>}
     </div>
   );
 }

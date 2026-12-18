@@ -80,7 +80,9 @@ export function CopyHoursPopover({
             onChange={(on) => setPicked(on ? [...picked, day] : picked.filter((d) => d !== day))}
             className="h-[26px] gap-2.5"
           >
-            <span className={`t13 flex items-center justify-between font-medium ${isSame ? "text-subtle" : ""}`}>
+            <span
+              className={`t13 flex items-center justify-between font-medium ${isSame ? "text-subtle" : ""}`}
+            >
               {day}
               {note && <span className="t11 text-subtle">{note}</span>}
             </span>

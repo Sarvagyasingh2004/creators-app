@@ -26,9 +26,7 @@ export function OtpStep({
   /** Keeps the countdown still for design comparison. */
   paused?: boolean;
 }) {
-  const [digits, setDigits] = useState(() =>
-    Array.from({ length: LENGTH }, (_, i) => initialValue[i] ?? ""),
-  );
+  const [digits, setDigits] = useState(() => Array.from({ length: LENGTH }, (_, i) => initialValue[i] ?? ""));
   const [wrong, setWrong] = useState(initialError);
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(RESEND_AFTER);

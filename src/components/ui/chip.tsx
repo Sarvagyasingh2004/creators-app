@@ -40,9 +40,7 @@ export function Chip({
 
 export function CountBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="t11 rounded-full bg-surface px-[7px] py-0.5 font-semibold text-ink">
-      {children}
-    </span>
+    <span className="t11 rounded-full bg-surface px-[7px] py-0.5 font-semibold text-ink">{children}</span>
   );
 }
 
@@ -65,8 +63,16 @@ export function Avatar({
   dark?: boolean;
 }) {
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element -- tiny local PNGs, already sized
-    return <img src={src} alt="" width={size} height={size} className={cx("shrink-0 rounded-full", AVATAR[size])} />;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- tiny local PNGs, already sized
+      <img
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        className={cx("shrink-0 rounded-full", AVATAR[size])}
+      />
+    );
   }
   return (
     <span

@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 
 /** Link that asks first when the availability page has unsaved changes. */
-export function GuardedLink({ href, onClick, ...rest }: React.ComponentProps<typeof Link> & { href: string }) {
+export function GuardedLink({
+  href,
+  onClick,
+  ...rest
+}: React.ComponentProps<typeof Link> & { href: string }) {
   return (
     <Link
       href={href}

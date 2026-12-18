@@ -4,14 +4,7 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { AANYA, AVAILABILITY, PRICING, REQUESTS, UPCOMING } from "./data";
-import type {
-  Availability,
-  CallPhase,
-  CallRequest,
-  Pricing,
-  UpcomingCall,
-  User,
-} from "./types";
+import type { Availability, CallPhase, CallRequest, Pricing, UpcomingCall, User } from "./types";
 
 /**
  * `?screen=<frame id>` opens one exact Figma frame (see /screens). Those pages
@@ -56,8 +49,7 @@ type Actions = {
   showToast: (toast: Omit<Toast, "id">) => void;
 };
 
-const byTime = (a: UpcomingCall, b: UpcomingCall) =>
-  a.date.localeCompare(b.date) || a.start - b.start;
+const byTime = (a: UpcomingCall, b: UpcomingCall) => a.date.localeCompare(b.date) || a.start - b.start;
 
 const memoryStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
@@ -107,10 +99,9 @@ export const useStore = create<State & Actions>()(
           const { name, handle, avatar, kind, minutes, price, date, start } = request;
           set({
             requests: requests.filter((r) => r.id !== id),
-            upcoming: [
-              ...upcoming,
-              { id, name, handle, avatar, kind, minutes, price, date, start },
-            ].sort(byTime),
+            upcoming: [...upcoming, { id, name, handle, avatar, kind, minutes, price, date, start }].sort(
+              byTime,
+            ),
           });
           showToast({
             tone: "refund",

@@ -14,7 +14,7 @@ export function TextField({
     <input
       aria-invalid={invalid || undefined}
       className={cx(
-        "h-14 w-full rounded-lg border bg-white px-4 text-[16px]/[24px] text-body transition-shadow",
+        "h-14 w-full rounded-lg border bg-white px-4 text-[16px]/[24px] transition-shadow",
         invalid
           ? "border-error shadow-[inset_0_0_0_0.5px_var(--color-error)]"
           : "border-line focus:border-ink",
@@ -38,7 +38,7 @@ export function PasswordField({
         onClick={() => setVisible(!visible)}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="absolute top-1/2 right-4 -translate-y-1/2 rounded text-[#73737a] hover:text-ink"
+        className="absolute top-1/2 right-4 -translate-y-1/2 rounded text-[#73737a] before:absolute before:-inset-3 hover:text-ink"
       >
         <Icon name="Eye" size={20} />
       </button>
@@ -70,16 +70,24 @@ export function FieldError({
 export function SubmitButton({
   muted,
   busy,
+  medium,
   className,
   children,
   ...rest
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { muted?: boolean; busy?: boolean }) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Greyed look while something still needs fixing. */
+  muted?: boolean;
+  busy?: boolean;
+  /** Medium weight, as on the profile screens. */
+  medium?: boolean;
+}) {
   return (
     <button
       type="submit"
       aria-busy={busy || undefined}
       className={cx(
-        "flex h-12 w-full items-center justify-center rounded-lg px-6 text-[16px]/[24px] font-semibold transition-colors",
+        "flex h-12 w-full items-center justify-center rounded-lg px-6 text-[16px]/[24px] transition-colors",
+        medium ? "font-medium" : "font-semibold",
         "disabled:bg-[#e5e5e8] disabled:text-[#a6a6ad]",
         muted ? "bg-[#8a8a94] text-white" : "bg-ink text-white hover:bg-body",
         busy && "pointer-events-none opacity-80",

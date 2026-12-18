@@ -48,7 +48,7 @@ export function CallNotice() {
       key={notice}
       role="alertdialog"
       aria-labelledby="call-notice"
-      className="animate-drop fixed top-4 right-4 z-40 flex w-[360px] max-w-[calc(100vw-32px)] flex-col gap-3 rounded-2xl border border-line bg-white p-4 shadow-notice sm:top-6 sm:right-6"
+      className="animate-drop fixed top-[68px] right-4 z-40 flex w-[360px] max-w-[calc(100vw-32px)] flex-col gap-3 rounded-2xl border border-line bg-white p-4 shadow-notice sm:right-6 lg:top-6"
     >
       <div className="flex gap-3">
         <Avatar name={call.name} size={40} />

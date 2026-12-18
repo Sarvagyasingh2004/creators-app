@@ -24,7 +24,12 @@ export function RightColumn({
       {summary && (
         <>
           <div className="grid grid-cols-2 gap-4">
-            <StatCard compact icon="Bell" label="Needs your response" value={String(needsResponse).padStart(2, "0")}>
+            <StatCard
+              compact
+              icon="Bell"
+              label="Needs your response"
+              value={String(needsResponse).padStart(2, "0")}
+            >
               2 from fans · 2 from brands
             </StatCard>
             <StatCard compact icon="Calendar" label="Upcoming this week" value="05">
@@ -42,7 +47,10 @@ export function RightColumn({
         <p className="t13 flex-1 font-medium text-ink">
           Your AI agent spoke with 2 brands — Zomato and Lenskart
         </p>
-        <GuardedLink href="/brands" className="t13 flex items-center gap-1 font-semibold text-ink hover:underline">
+        <GuardedLink
+          href="/brands"
+          className="tap t13 flex items-center gap-1 font-semibold text-ink hover:underline"
+        >
           View all
           <Icon name="CaretRight" size={12} />
         </GuardedLink>
@@ -77,7 +85,10 @@ function StatCard({
   );
 }
 
-const COPY: Record<CallPhase, (first: string) => { chip: string; when: string; button: string; hint: string }> = {
+const COPY: Record<
+  CallPhase,
+  (first: string) => { chip: string; when: string; button: string; hint: string }
+> = {
   upcoming: () => ({
     chip: "Next call",
     when: "in 2h 15m",
@@ -109,7 +120,10 @@ function NextCallCard() {
   const copy = COPY[phase](call.name.split(" ")[0]);
 
   return (
-    <section aria-label="Next call" className="flex flex-col gap-3.5 rounded-[14px] bg-ink p-5 text-night-text">
+    <section
+      aria-label="Next call"
+      className="flex flex-col gap-3.5 rounded-[14px] bg-ink p-5 text-night-text"
+    >
       <div className="flex items-center justify-between">
         <Chip tone="night">{copy.chip}</Chip>
         <span className="t12 font-medium">{isToday ? copy.when : formatDate(call.date)}</span>

@@ -30,7 +30,7 @@ export function UnsavedDialog({
             {saveLabel}
           </Button>
         </div>
-        <button type="button" onClick={onStay} className="t13 self-center font-semibold hover:underline">
+        <button type="button" onClick={onStay} className="tap t13 self-center font-semibold hover:underline">
           {stayLabel}
         </button>
       </div>

@@ -34,8 +34,7 @@ function readAccounts(): Record<string, Account> {
 }
 
 const normalise = (contact: string) => contact.replace(/\s/g, "").toLowerCase();
-const isDemo = (contact: string) =>
-  [DEMO.email, DEMO.phone].some((c) => normalise(c) === normalise(contact));
+const isDemo = (contact: string) => [DEMO.email, DEMO.phone].some((c) => normalise(c) === normalise(contact));
 
 /** Looks up who a contact belongs to; `null` means it is a new person. */
 export async function findUser(contact: string): Promise<User | null> {
@@ -59,8 +58,7 @@ export async function isUsernameTaken(username: string) {
   await wait(300);
   const name = username.toLowerCase();
   return (
-    name === AANYA.username ||
-    Object.values(readAccounts()).some((account) => account.user.username === name)
+    name === AANYA.username || Object.values(readAccounts()).some((account) => account.user.username === name)
   );
 }
 
@@ -84,6 +82,10 @@ export const isStrongPassword = (value: string) =>
 
 /** Formats as "+91 98765 43210" while typing. */
 export function formatPhone(value: string) {
+  // Someone typing the country code themselves: leave it alone until it is complete.
+  const start = value.trim();
+  if (["+", "+9", "+91"].includes(start)) return start;
+
   let digits = value.replace(/\D/g, "");
   if (value.trim().startsWith("+") || digits.length > 10) digits = digits.replace(/^91/, "");
   digits = digits.slice(0, 10);

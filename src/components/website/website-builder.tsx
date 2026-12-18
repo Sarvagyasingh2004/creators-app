@@ -55,7 +55,7 @@ export function WebsiteBuilder() {
         </PreviewFrame>
 
         <div className="flex flex-col gap-[13px] xl:mt-1">
-          <section className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-profile sm:p-7 xl:h-[574px]">
+          <section className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-profile sm:p-7 xl:min-h-[574px]">
             <h2 className="text-[20px]/[24px] font-bold">Make it yours</h2>
             <p className="text-[13px]/[16px] text-muted">
               Pick a look for your site. You can change this anytime.
@@ -117,7 +117,7 @@ export function WebsiteBuilder() {
             </fieldset>
           </section>
 
-          <ul className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-profile sm:p-7 xl:h-[172px]">
+          <ul className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 shadow-profile sm:p-7 xl:min-h-[172px]">
             {PERKS.map((perk) => (
               <li key={perk.text} className="flex items-center gap-3 text-[16px]/[19px] text-muted">
                 <Icon name={perk.icon} size={19} />
@@ -167,9 +167,7 @@ function PreviewFrame({ address, children }: { address: string; children: React.
         {[0, 1, 2].map((dot) => (
           <span key={dot} className="size-2 rounded-full bg-[#d1d1d1]" />
         ))}
-        <span className="rounded-full bg-white px-3 py-[5px] text-[12px]/[15px] text-faint">
-          {address}
-        </span>
+        <span className="rounded-full bg-white px-3 py-[5px] text-[12px]/[15px] text-faint">{address}</span>
       </div>
       <div className="relative min-h-0 flex-1">
         <div

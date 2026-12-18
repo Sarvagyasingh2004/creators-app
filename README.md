@@ -14,6 +14,17 @@ npm run dev     # http://localhost:3000
 
 `npm run build && npm start` runs the production build. No environment variables are needed.
 
+## Tests
+
+```bash
+npx playwright install   # first time only
+npm test
+```
+
+The Playwright suite covers the login, booking and availability flows on a desktop and a phone, plus every
+Figma screen at seven widths from 320 to 1920px, with an axe accessibility scan on each. The scan leaves out
+colour contrast, because a few greys in the design are lighter than WCAG AA asks for.
+
 ## Review it quickly
 
 Open **`/screens`**. It lists every Figma frame and opens each one in exactly that state,
@@ -43,6 +54,7 @@ src/components/shell        sidebar, toast, call reminder, lobby
 src/components/ui           button, dialog, checkbox, select menu, icons
 src/lib/auth.ts             mocked auth API (async, ready to swap for fetch)
 src/lib/store.ts            app state, saved in localStorage
+tests                       Playwright suite
 src/app/globals.css         design tokens taken from the Figma variables
 ```
 
@@ -54,8 +66,8 @@ focus trapping and Escape come from the browser.
 - **Backend is mocked in the browser.** New accounts and bookings live in `localStorage`. Passwords are
   stored as a plain SHA-256 hash, which is fine for a demo and not for production.
 - **The date is pinned** to Monday 5 October 2026, the "today" in the design.
-- **One palette.** Three availability frames (C25, C26, C27) use older beige greys. The app uses the
-  lavender greys from the other frames everywhere.
+- **One palette.** A few availability frames (C25, C26, C26b, C27) use older beige greys. The app uses the
+  lavender greys from the other frames, while `/screens` shows those frames in beige, as drawn.
 - **Booking frames differ slightly** (photos or initials, Brands/Fans tabs, summary cards). The app follows
   C1, and `/screens` shows each variation as drawn.
 - **No frame exists for** the Pricing tab, the call lobby, past calls, details of an accepted call, or the

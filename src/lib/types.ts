@@ -34,15 +34,7 @@ export type UpcomingCall = {
 /** Where the next call is in its life: hours away, joinable, or running. */
 export type CallPhase = "upcoming" | "soon" | "live";
 
-export const DAYS = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-] as const;
+export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 export type Day = (typeof DAYS)[number];
 
 /** Minutes from midnight. */

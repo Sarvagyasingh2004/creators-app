@@ -1,6 +1,8 @@
 "use client";
 
 import { RECOMMENDED_RULES, RULE_OPTIONS } from "@/lib/data";
+import { cx } from "@/lib/cx";
+import { frameQuirks } from "@/lib/frame-quirks";
 import { dayOfMonth, monthShort } from "@/lib/time";
 import type { BookingRules, UnavailableRange } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -85,7 +87,7 @@ export function BookingRulesCard({
       <button
         type="button"
         onClick={() => onChange(RECOMMENDED_RULES)}
-        className="t12 self-start font-semibold hover:underline"
+        className="tap t12 self-start font-semibold hover:underline"
       >
         Reset to recommended
       </button>
@@ -98,10 +100,15 @@ export function BarterCard() {
     <section className="flex flex-col gap-2.5 overflow-hidden rounded-[14px] border border-line p-5">
       <h2 className="t15 font-semibold text-ink">Barter collaborations</h2>
       <p className="t12 text-muted">
-        Whether brands can offer you a product-exchange deal instead of a paid one — based on your
-        Instagram follower count.
+        Whether brands can offer you a product-exchange deal instead of a paid one — based on your Instagram
+        follower count.
       </p>
-      <p className="t13 flex items-center gap-2 font-semibold text-ink">
+      <p
+        className={cx(
+          "t13 flex items-center gap-2 font-semibold text-ink",
+          frameQuirks().cutBarterLine && "whitespace-nowrap",
+        )}
+      >
         <span className="size-2 shrink-0 rounded-full bg-ink" />
         Available to you — under 10,000 Instagram followers
       </p>

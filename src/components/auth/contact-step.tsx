@@ -33,6 +33,7 @@ export function ContactStep({
   onModeChange,
   initialValue = "",
   initialError = false,
+  top = mode === "email" ? 174.5 : 262,
   onContinue,
   onSocial,
 }: {
@@ -40,6 +41,7 @@ export function ContactStep({
   onModeChange: (mode: ContactMode) => void;
   initialValue?: string;
   initialError?: boolean;
+  top?: number;
   onContinue: (contact: string) => Promise<void>;
   onSocial: () => void;
 }) {
@@ -58,12 +60,8 @@ export function ContactStep({
   }
 
   return (
-    <AuthCard top={mode === "email" ? 174.5 : 262} padded={false}>
-      <form
-        onSubmit={submit}
-        noValidate
-        className={`flex flex-col gap-6 p-6 sm:p-12 ${mode === "email" ? "sm:pb-8" : "sm:pb-8"}`}
-      >
+    <AuthCard top={top} padded={false}>
+      <form onSubmit={submit} noValidate className="flex flex-col gap-6 p-6 sm:p-12 sm:pb-8">
         {/* eslint-disable-next-line @next/next/no-img-element -- brand mark is still a placeholder in the design */}
         <img
           src="/images/placeholder.png"
@@ -98,6 +96,7 @@ export function ContactStep({
           placeholder={copy.placeholder}
           value={value}
           invalid={invalid}
+          className={invalid ? "text-[#17171c]" : "text-body"}
           aria-describedby={invalid ? "contact-error" : undefined}
           onChange={(e) => {
             setValue(mode === "email" ? e.target.value : formatPhone(e.target.value));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { TIMEZONES, WEEKLY_HOURS } from "@/lib/data";
 import { useStore } from "@/lib/store";
@@ -77,6 +77,7 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
   /** What was edited last, so the unsaved dialog can say it (dev note on C41/C42). */
   const [lastEdit, setLastEdit] = useState("weekly hours");
   const [saving, setSaving] = useState(preset.saving ?? false);
+  const onPage = useRef(true);
   const [tab, setTab] = useState<Tab>("availability");
   const [switching, setSwitching] = useState(preset.dialog === "switch");
   const [picking, setPicking] = useState(preset.dialog === "unavailable");
@@ -92,14 +93,29 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
     useStore.setState({ dirty });
     if (!dirty) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+
+    // The browser's Back button: an extra history entry catches the first press,
+    // so the same dialog can open instead of losing the edits.
+    const hold = () => window.history.pushState(null, "", window.location.href);
+    const onBack = () => {
+      hold();
+      useStore.setState({ pendingHref: "/bookings" });
+    };
+    hold();
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
+    window.addEventListener("popstate", onBack);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      window.removeEventListener("popstate", onBack);
+    };
   }, [dirty]);
 
   useEffect(() => {
     if (preset.dialog === "leave") useStore.setState({ pendingHref: "/bookings" });
     if (preset.saved) showToast({ tone: "saved", message: SAVED_MESSAGE });
+    onPage.current = true;
     return () => {
+      onPage.current = false;
       useStore.setState({ dirty: false, pendingHref: null });
     };
   }, [preset, showToast]);
@@ -107,6 +123,7 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
   async function save() {
     setSaving(true);
     await new Promise((resolve) => setTimeout(resolve, 1100));
+    if (!onPage.current) return;
     saveAvailability(draft);
     setSaving(false);
     setDirty(false);
@@ -130,21 +147,21 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
     <div className="flex flex-col gap-6 px-4 pt-6 pb-28 sm:px-10 sm:pt-7">
       <GuardedLink
         href="/bookings"
-        className="t13 flex items-center gap-1.5 self-start font-medium text-muted hover:text-ink"
+        className="tap t13 flex items-center gap-1.5 self-start font-medium text-muted hover:text-ink"
       >
         <Icon name="ArrowLeft" size={14} />
         Bookings
       </GuardedLink>
 
       <header className="flex flex-wrap items-center gap-3">
-        <div className="mr-auto flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1.5">
           <h1 className="text-[24px]/[31px] font-semibold text-ink">
             {preset.tabs ? "Availability & pricing" : "Availability"}
           </h1>
           <p className="t14 text-muted">Set when people can book you, and what your calls cost.</p>
         </div>
         {tab === "availability" && (
-          <>
+          <div className="flex flex-wrap items-center gap-3">
             <SelectMenu
               label="Timezone"
               value={draft.timezone}
@@ -153,7 +170,7 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
               leading={<Icon name="Globe" size={14} />}
               caretSize={12}
               className="gap-2 rounded-[10px] border border-line bg-white px-3.5 py-2.5 text-body! hover:bg-surface"
-              menuClassName="right-0 top-[calc(100%+6px)] w-[220px]!"
+              menuClassName="left-0 top-[calc(100%+6px)] w-[220px]! sm:right-0 sm:left-auto"
             />
             <Button
               onClick={save}
@@ -162,12 +179,16 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
             >
               {saving ? "Saving…" : "Save availability"}
             </Button>
-          </>
+          </div>
         )}
       </header>
 
       {preset.tabs && (
-        <div role="tablist" aria-label="Availability and pricing" className="flex gap-1 self-start rounded-xl border border-line bg-white p-1">
+        <div
+          role="tablist"
+          aria-label="Availability and pricing"
+          className="flex gap-1 self-start rounded-xl border border-line bg-white p-1"
+        >
           {(
             [
               { id: "availability", label: "Availability", icon: "Calendar" },
@@ -195,7 +216,8 @@ function Editor({ preset, firstTime }: { preset: Preset; firstTime: boolean }) {
       {tab === "pricing" ? (
         <PricingTab />
       ) : (
-        <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        // Locked while saving, so nothing changes halfway through.
+        <div inert={saving} className="flex flex-col gap-6 xl:flex-row xl:items-start">
           <WeeklyHoursCard
             hours={draft.hours}
             onChange={(hours) => edit({ hours }, "weekly hours")}

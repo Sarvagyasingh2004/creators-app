@@ -26,8 +26,8 @@ export function IntroPage() {
             and let brands come to you
           </h2>
           <p className="max-w-[520px] text-[16px]/[25px] text-night-text">
-            Fans book paid video or voice calls with you. Brands book calls to talk collabs. You set the
-            hours and prices — and approve every request.
+            Fans book paid video or voice calls with you. Brands book calls to talk collabs. You set the hours
+            and prices — and approve every request.
           </p>
           <button
             type="button"
@@ -42,22 +42,31 @@ export function IntroPage() {
           </p>
         </div>
 
-        <div aria-hidden className="absolute top-[52px] right-14 hidden h-[300px] w-[360px] xl:block">
+        <div
+          aria-hidden
+          className="absolute top-[52px] right-0 hidden min-[1400px]:right-14 h-[300px] w-[360px] xl:block"
+        >
           <Ring size={420} x={20} y={-60} opacity={0.07} />
           <Ring size={300} x={80} y={0} opacity={0.09} />
           <Ring size={180} x={140} y={60} opacity={0.12} />
           <div className="absolute top-[77px] left-[37px] flex w-[260px] rotate-3 flex-col gap-2.5 rounded-[14px] bg-white p-4 text-body shadow-[0_8px_24px_rgb(0_0_0/0.25)]">
             <div className="flex items-center gap-2">
-              <span className="grid size-6 place-items-center rounded-full bg-surface text-[9px] font-semibold">P</span>
+              <span className="grid size-6 place-items-center rounded-full bg-surface text-[9px] font-semibold">
+                P
+              </span>
               <div className="flex-1">
                 <p className="t13 font-semibold text-ink">Priya Sharma</p>
-                <p className="t11 mt-px text-muted">Video · 30 min · Thu 4:00 PM</p>
+                <p className="t11 mt-px whitespace-nowrap text-muted">Video · 30 min · Thu 4:00 PM</p>
               </div>
               <span className="t13 font-semibold text-ink">₹1,500</span>
             </div>
             <div className="grid grid-cols-2 items-start gap-1.5">
-              <span className="t13 rounded-[10px] border border-line py-2 text-center font-semibold text-ink">Decline</span>
-              <span className="t13 rounded-[10px] bg-ink py-2 text-center font-semibold text-white">Accept</span>
+              <span className="t13 rounded-[10px] border border-line py-2 text-center font-semibold text-ink">
+                Decline
+              </span>
+              <span className="t13 rounded-[10px] bg-ink py-2 text-center font-semibold text-white">
+                Accept
+              </span>
             </div>
           </div>
           <span className="t11 absolute top-[210px] left-[150px] flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 font-semibold text-ink shadow-[0_8px_24px_rgb(0_0_0/0.2)]">
@@ -79,7 +88,7 @@ export function IntroPage() {
           <span className="t12 font-medium text-muted">0 of 2 done</span>
         </div>
         <ol className="grid md:grid-cols-2">
-          <li className="flex flex-col items-start gap-2.5 border-b border-line px-7 pt-6 pb-7 md:border-r md:border-b-0">
+          <li className="flex flex-col items-start gap-2.5 border-b border-line pt-6 pr-4 pb-7 pl-7 md:border-r md:border-b-0">
             <StepNumber>1</StepNumber>
             <h3 className="text-[17px]/[22px] font-semibold text-ink">Set your hours &amp; prices</h3>
             <p className="text-[14px]/[21px] text-muted">
@@ -105,7 +114,9 @@ export function IntroPage() {
 }
 
 const StepNumber = ({ children }: { children: React.ReactNode }) => (
-  <span className="t13 grid size-[30px] place-items-center rounded-lg bg-surface font-semibold">{children}</span>
+  <span className="t13 grid size-[30px] place-items-center rounded-lg bg-surface font-semibold">
+    {children}
+  </span>
 );
 
 const Ring = ({ size, x, y, opacity }: { size: number; x: number; y: number; opacity: number }) => (

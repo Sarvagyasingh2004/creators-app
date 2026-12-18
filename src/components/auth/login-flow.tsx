@@ -23,6 +23,8 @@ type Preset = {
   profile?: Partial<Profile>;
   photoError?: "invalid" | "missing";
   crop?: string;
+  /** Card position, when the frame draws it somewhere else. */
+  top?: number;
 };
 
 const NAMES = { firstName: "Aanya", lastName: "Kapoor", username: "aanya" };
@@ -30,7 +32,7 @@ const NAMES = { firstName: "Aanya", lastName: "Kapoor", username: "aanya" };
 /** Exact states drawn in Figma, opened with /login?screen=<key>. */
 const PRESETS: Record<string, Preset> = {
   "3a": { step: "contact" },
-  "3a-filled": { step: "contact", value: DEMO.email },
+  "3a-filled": { step: "contact", value: DEMO.email, top: 223 },
   "3a-error": { step: "contact", value: "aanya.kapoor", error: true },
   "3a-phone": { step: "contact", mode: "phone" },
   "3a-phone-filled": { step: "contact", mode: "phone", value: DEMO.phone },
@@ -118,6 +120,7 @@ export function LoginFlow() {
           }}
           initialValue={contact}
           initialError={preset.step === "contact" && preset.error}
+          top={mode === "email" ? preset.top : undefined}
           onContinue={continueWith}
           onSocial={() => enter(AANYA)}
         />
@@ -133,20 +136,10 @@ export function LoginFlow() {
         />
       )}
       {step === "inbox" && (
-        <InboxStep
-          email={contact}
-          onBack={toPassword}
-          onEdit={toContact}
-          onResend={() => setStep("reset")}
-        />
+        <InboxStep email={contact} onBack={toPassword} onEdit={toContact} onResend={() => setStep("reset")} />
       )}
       {step === "reset" && (
-        <ResetStep
-          email={contact}
-          onBack={toPassword}
-          onEdit={toContact}
-          onSend={() => setStep("inbox")}
-        />
+        <ResetStep email={contact} onBack={toPassword} onEdit={toContact} onSend={() => setStep("inbox")} />
       )}
       {step === "create" && (
         <CreatePasswordStep

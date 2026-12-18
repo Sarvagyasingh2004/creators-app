@@ -56,8 +56,8 @@ export function WeeklyHoursCard({
           Weekly hours
         </h2>
         <p className="text-[13px]/[18px] text-muted">
-          Set when you’re free. Fans and brands book from these hours — you approve every request. Brand
-          calls follow your AI agent’s hours while it’s on.
+          Set when you’re free. Fans and brands book from these hours — you approve every request. Brand calls
+          follow your AI agent’s hours while it’s on.
         </p>
       </div>
 
@@ -67,7 +67,10 @@ export function WeeklyHoursCard({
           const active = editing?.day === day ? editing : null;
 
           return (
-            <li key={day} className="relative flex flex-wrap items-center gap-x-4 gap-y-2 py-3 sm:flex-nowrap">
+            <li
+              key={day}
+              className="relative flex flex-wrap items-center gap-x-4 gap-y-2 py-3 sm:flex-nowrap"
+            >
               <Checkbox
                 size={20}
                 checked={enabled}
@@ -79,7 +82,7 @@ export function WeeklyHoursCard({
               />
               <span
                 className={cx(
-                  "t14 w-[100px] shrink-0",
+                  "t14 w-[84px] shrink-0 min-[1400px]:w-[100px]",
                   enabled ? "font-semibold text-ink" : "font-medium text-subtle",
                 )}
               >
@@ -131,7 +134,7 @@ export function WeeklyHoursCard({
                 aria-label={`Copy ${day}’s hours to other days`}
                 data-copy-hours
                 className={cx(
-                  "t12 ml-auto hover:text-ink",
+                  "tap t12 ml-auto w-[30px] text-left hover:text-ink",
                   copying === day ? "font-semibold text-ink" : "font-medium text-subtle",
                 )}
               >
@@ -208,7 +211,8 @@ function BlockEditor({
   }
 
   function changeStart(start: number) {
-    const end = block.end > start && block.end <= limit(start) ? block.end : Math.min(start + 120, limit(start));
+    const end =
+      block.end > start && block.end <= limit(start) ? block.end : Math.min(start + 120, limit(start));
     setBlock({ start, end });
   }
 
@@ -252,12 +256,25 @@ function BlockEditor({
         aria-label="Cancel"
         className="grid size-7 place-items-center rounded-lg border border-line text-muted hover:border-ink hover:text-ink"
       >
-        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          aria-hidden
+        >
           <path d="m2 2 12 12M14 2 2 14" />
         </svg>
       </button>
       {onRemove && (
-        <button type="button" onClick={onRemove} className="t12 px-1.5 font-medium text-danger hover:underline">
+        <button
+          type="button"
+          onClick={onRemove}
+          className="tap t12 px-1.5 font-medium text-danger hover:underline"
+        >
           Remove
         </button>
       )}

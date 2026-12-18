@@ -24,10 +24,10 @@ export function FloatingBookingLink() {
   return (
     <aside
       aria-label="Your booking page"
-      className="fixed right-4 bottom-4 z-20 flex items-center gap-2.5 rounded-full border border-line bg-white p-2 pl-4 shadow-menu sm:right-8 sm:bottom-6"
+      className="fixed right-2 bottom-4 z-20 flex items-center gap-2.5 min-[380px]:right-4 rounded-full border border-line bg-white p-2 pl-4 shadow-menu sm:right-8 sm:bottom-6"
     >
-      <Icon name="Globe" />
-      <p className="text-ink">
+      <Icon name="Globe" className="hidden min-[380px]:block" />
+      <p className="w-28 text-ink">
         <span className="t11 block font-medium text-muted">Your booking page</span>
         <span className="t13 block font-semibold">{BOOKING_LINK}</span>
       </p>
@@ -53,8 +53,8 @@ export function BookingLinkCard() {
     <section className="flex flex-col gap-3 rounded-[14px] border border-line p-5">
       <h3 className="t14 font-semibold text-ink">Your booking link</h3>
       <p className="text-[12px]/[17px] text-muted">
-        One link for everyone — bio, stories, emails, media kit. Fans and brands book from the same hours
-        and tell us who they are when booking.
+        One link for everyone — bio, stories, emails, media kit. Fans and brands book from the same hours and
+        tell us who they are when booking.
       </p>
       <div className="flex items-center gap-2 rounded-[10px] bg-surface p-1.5 pl-3">
         <Icon name="LinkSimple" size={14} />
@@ -63,7 +63,11 @@ export function BookingLinkCard() {
           Copy
         </Button>
       </div>
-      <Link href="/website" target="_blank" className="t12 flex items-center gap-1 self-start font-medium hover:underline">
+      <Link
+        href="/website"
+        target="_blank"
+        className="tap t12 flex items-center gap-1 self-start font-medium hover:underline"
+      >
         <Icon name="ArrowUpRight" size={12} />
         Preview booking page
       </Link>

@@ -11,8 +11,8 @@ export function Landing({ backdrop }: { backdrop?: boolean }) {
       className={cx("min-h-dvh bg-[#fafafa] font-inter text-[14px]/[17px]", backdrop && "-mt-[26px]")}
       inert={backdrop}
     >
-      <header className="flex h-[65px] items-center justify-between gap-4 bg-[#f5f5f5] px-4 sm:px-6">
-        <div className="h-6 w-[110px] shrink-0 bg-[#bfbfbf]" aria-label="Logo placeholder" role="img" />
+      <header className="flex h-[65px] items-center justify-between gap-3 bg-[#f5f5f5] px-4 sm:gap-4 sm:px-6">
+        <div className="h-6 w-[110px] min-w-10 bg-[#bfbfbf]" aria-label="Logo placeholder" role="img" />
         <nav className="hidden gap-8 bg-white text-[#737373] md:flex" aria-label="Main">
           {["Nav 1", "Nav 2", "Nav 3", "Nav 4"].map((item) => (
             <a key={item} href="#top">
@@ -20,11 +20,9 @@ export function Landing({ backdrop }: { backdrop?: boolean }) {
             </a>
           ))}
         </nav>
-        <div
-          className={cx("flex items-center justify-end gap-6", !backdrop && "lg:w-[467px]")}
-        >
+        <div className={cx("flex items-center justify-end gap-4 sm:gap-6", !backdrop && "lg:w-[467px]")}>
           {!backdrop && (
-            <Link href="/login" className="whitespace-nowrap text-[#000100] hover:underline">
+            <Link href="/login" className="tap whitespace-nowrap text-[#000100] hover:underline">
               Sign In
             </Link>
           )}
@@ -43,16 +41,16 @@ export function Landing({ backdrop }: { backdrop?: boolean }) {
           Lo-Fi Dummy Headline Goes Here
         </h1>
         <p className="max-w-[560px] text-[16px]/[22px] text-[#737373] sm:text-[18px]/[22px]">
-          Placeholder supporting copy for the dummy landing page. This text stands in for real
-          messaging until content is finalized.
+          Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until
+          content is finalized.
         </p>
         <div className="flex items-start gap-3">
-          <Link href="/login" className="rounded bg-[#4d4d4d] px-6 py-3 text-white hover:bg-[#333]">
+          <Link href="/login" className="w-[126px] rounded bg-[#4d4d4d] py-3 text-white hover:bg-[#333]">
             Get Started
           </Link>
           <a
             href="#preview"
-            className="rounded border border-[#b3b3b3] px-6 py-3 text-[#4d4d4d] hover:bg-white"
+            className="w-[126px] rounded border border-[#b3b3b3] py-3 text-[#4d4d4d] hover:bg-white"
           >
             Learn More
           </a>

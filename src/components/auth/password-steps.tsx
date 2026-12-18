@@ -37,9 +37,7 @@ export function LoginPasswordStep({
     <AuthCard top={251}>
       <BackButton onClick={onBack} />
       <EmailChip email={email} onEdit={onBack} />
-      <StepHeading title="Enter your password">
-        Welcome back! Enter your password to continue.
-      </StepHeading>
+      <StepHeading title="Enter your password">Welcome back! Enter your password to continue.</StepHeading>
       <form onSubmit={submit} className="flex flex-col gap-6">
         <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
         <div className="flex flex-col gap-2">
@@ -89,9 +87,7 @@ export function CreatePasswordStep({
     <AuthCard top={267}>
       <BackButton onClick={onBack} />
       <EmailChip email={email} onEdit={onBack} />
-      <StepHeading title="Create a password">
-        You&apos;re creating a new Creators.app account.
-      </StepHeading>
+      <StepHeading title="Create a password">You&apos;re creating a new Creators.app account.</StepHeading>
       <form
         className="flex flex-col gap-6"
         onSubmit={(e) => {
@@ -113,7 +109,7 @@ export function CreatePasswordStep({
             onChange={(e) => setPassword(e.target.value)}
           />
           {weak ? (
-            <FieldError>
+            <FieldError className="sm:whitespace-nowrap">
               Password must be 8+ characters and include a letter, a number, and a symbol.
             </FieldError>
           ) : (
@@ -144,16 +140,14 @@ export function InboxStep({
     <AuthCard top={251}>
       <BackButton onClick={onBack} />
       <EmailChip email={email} onEdit={onEdit} />
-      <StepHeading title="Check your inbox">
-        We&apos;ve sent a password reset link to {email}.
-      </StepHeading>
+      <StepHeading title="Check your inbox">We&apos;ve sent a password reset link to {email}.</StepHeading>
       <SubmitButton type="button" onClick={onBack}>
         Back to Log In
       </SubmitButton>
       <button
         type="button"
         onClick={onResend}
-        className="self-start font-inter text-[13px]/[16px] text-faint hover:text-ink"
+        className="tap self-start font-inter text-[13px]/[16px] text-faint hover:text-ink"
       >
         Didn&apos;t get it? Resend link
       </button>
@@ -177,9 +171,7 @@ export function ResetStep({
     <AuthCard top={251}>
       <BackButton onClick={onBack} />
       <EmailChip email={email} onEdit={onEdit} />
-      <StepHeading title="Reset your password">
-        We&apos;ll send a reset link to the email above.
-      </StepHeading>
+      <StepHeading title="Reset your password">We&apos;ll send a reset link to the email above.</StepHeading>
       <SubmitButton type="button" onClick={onSend}>
         Send Reset Link
       </SubmitButton>

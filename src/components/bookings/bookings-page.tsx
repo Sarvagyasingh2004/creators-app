@@ -59,7 +59,13 @@ type Preset = Partial<Layout> & {
 const PRESETS: Record<string, Preset> = {
   C1: {},
   C23: {
-    stats: false, photos: false, tabs: true, quotes: true, summary: true, floatingLink: true, gap: 24,
+    stats: false,
+    photos: false,
+    tabs: true,
+    quotes: true,
+    summary: true,
+    floatingLink: true,
+    gap: 24,
     panel: "priya",
   },
   C32: { photos: false, quotes: true, summary: true, gap: 24, declined: "priya" },
@@ -78,8 +84,7 @@ export function BookingsPage() {
 
 function Calls({ preset }: { preset: Preset }) {
   const router = useRouter();
-  const { requests, upcoming, hasDeclined, toast, accept, decline, cancelCall, cancelAll } =
-    useStore();
+  const { requests, upcoming, hasDeclined, toast, accept, decline, cancelCall, cancelAll } = useStore();
   const layout: Layout = {
     ...DEFAULT,
     // After a decline the summary cards appear next to the list, as in C32.
@@ -108,12 +113,9 @@ function Calls({ preset }: { preset: Preset }) {
   const visible = audience === "Fans" ? requests : [];
 
   return (
-    <div
-      className="flex flex-col px-4 pt-6 pb-28 sm:px-10 sm:pt-8"
-      style={{ gap: layout.gap }}
-    >
+    <div className="flex flex-col px-4 pt-6 pb-28 sm:px-10 sm:pt-8" style={{ gap: layout.gap }}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-4">
-        <div className="mr-auto flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
           <h1 className="text-[24px]/[31px] font-semibold text-ink">Bookings</h1>
           <p className="t14 text-muted">
             Manage 1:1 call requests from fans and brands, and your upcoming calls.
@@ -132,10 +134,19 @@ function Calls({ preset }: { preset: Preset }) {
       {layout.stats && <StatsRow />}
 
       <div className="flex flex-col gap-6 xl:flex-row">
-        <div className={cx("flex min-w-0 flex-1 flex-col", layout.gap === 32 && layout.stats ? "gap-6" : "gap-5")}>
+        <div
+          className={cx(
+            "flex min-w-0 flex-1 flex-col",
+            layout.gap === 32 && layout.stats ? "gap-6" : "gap-5",
+          )}
+        >
           <div className="flex items-center justify-between">
             {layout.tabs ? (
-              <div role="tablist" aria-label="Who the calls are with" className="flex gap-1 rounded-xl border border-line bg-white p-1">
+              <div
+                role="tablist"
+                aria-label="Who the calls are with"
+                className="flex gap-1 rounded-xl border border-line bg-white p-1"
+              >
                 {(["Brands", "Fans"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -145,7 +156,9 @@ function Calls({ preset }: { preset: Preset }) {
                     onClick={() => setAudience(tab)}
                     className={cx(
                       "t14 rounded-[9px] px-[18px] py-2",
-                      audience === tab ? "bg-ink font-semibold text-white" : "font-medium text-muted hover:text-ink",
+                      audience === tab
+                        ? "bg-ink font-semibold text-white"
+                        : "font-medium text-muted hover:text-ink",
                     )}
                   >
                     {tab}
@@ -159,7 +172,7 @@ function Calls({ preset }: { preset: Preset }) {
               type="button"
               onClick={() => setHistory(true)}
               className={cx(
-                "flex items-center gap-1 font-medium hover:text-ink",
+                "tap flex items-center gap-1 font-medium hover:text-ink",
                 layout.photos ? "t14" : "t13",
               )}
             >
@@ -228,7 +241,11 @@ function Calls({ preset }: { preset: Preset }) {
 
       {layout.floatingLink && !toast && <FloatingBookingLink />}
       {cancelBar && upcoming.length > 0 && !toast && (
-        <CancelAllBar onClose={() => setCancelBar(false)} onCancelAll={() => setConfirming(true)} paused={confirming} />
+        <CancelAllBar
+          onClose={() => setCancelBar(false)}
+          onCancelAll={() => setConfirming(true)}
+          paused={confirming}
+        />
       )}
 
       {confirming && (
@@ -243,8 +260,8 @@ function Calls({ preset }: { preset: Preset }) {
             cancelAll();
           }}
         >
-          {upcoming.length === 1 ? "1 call is" : `${upcoming.length} calls are`} cancelled and everyone
-          gets their money back automatically.
+          {upcoming.length === 1 ? "1 call is" : `${upcoming.length} calls are`} cancelled and everyone gets
+          their money back automatically.
         </ConfirmDialog>
       )}
       {request && !toDecline && (

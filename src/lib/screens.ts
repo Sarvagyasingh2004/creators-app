@@ -1,5 +1,9 @@
 const login = (frame: string, key: string, name: string) => ({ frame, name, href: `/login?screen=${key}` });
-const at = (path: string) => (frame: string, name: string) => ({ frame, name, href: `${path}?screen=${frame}` });
+const at = (path: string) => (frame: string, name: string) => ({
+  frame,
+  name,
+  href: `${path}?screen=${frame}`,
+});
 const bookings = at("/bookings");
 const availability = at("/bookings/availability");
 const home = at("/home");

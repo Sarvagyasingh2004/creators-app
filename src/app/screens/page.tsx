@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Figma screens" };
 export default function ScreensPage() {
   return (
     <main className="mx-auto max-w-[920px] px-5 py-12">
-      <Link href="/" className="t13 font-medium text-muted hover:text-ink">
+      <Link href="/" className="tap t13 font-medium text-muted hover:text-ink">
         ← Back to the app
       </Link>
       <h1 className="mt-4 text-[28px]/[36px] font-semibold text-ink">Every Figma screen</h1>

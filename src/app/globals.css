@@ -17,6 +17,9 @@
   --color-line-strong: #d8d5cf; /* time blocks, empty checkboxes */
   --color-line-soft: #ededed;
   --color-surface: #f5f6f9; /* sidebar, soft fills */
+  --color-sidebar: #f5f6f9;
+  --color-sidebar-card: #ffffff;
+  --color-sidebar-line: #e2e0e6;
   --color-sand: #f1f0ec; /* email chip */
 
   --color-error: #db332e;
@@ -46,13 +49,44 @@
 
 /* Type scale. Figma uses "auto" line height, so each size is paired with the
    exact line height Figma resolves it to. */
-@utility t10 { font-size: 10px; line-height: 13px; }
-@utility t11 { font-size: 11px; line-height: 14px; }
-@utility t12 { font-size: 12px; line-height: 16px; }
-@utility t13 { font-size: 13px; line-height: 17px; }
-@utility t14 { font-size: 14px; line-height: 18px; }
-@utility t15 { font-size: 15px; line-height: 20px; }
-@utility t16 { font-size: 16px; line-height: 24px; }
+@utility t10 {
+  font-size: 10px;
+  line-height: 13px;
+}
+@utility t11 {
+  font-size: 11px;
+  line-height: 14px;
+}
+@utility t12 {
+  font-size: 12px;
+  line-height: 16px;
+}
+@utility t13 {
+  font-size: 13px;
+  line-height: 17px;
+}
+@utility t14 {
+  font-size: 14px;
+  line-height: 18px;
+}
+@utility t15 {
+  font-size: 15px;
+  line-height: 20px;
+}
+@utility t16 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Bigger touch area for small text buttons, without changing how they look. */
+@utility tap {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
 
 @layer base {
   html {
@@ -61,29 +95,96 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  button, select, summary, label[for], [role="option"] { cursor: pointer; }
-  button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-  input:focus-visible, textarea:focus-visible, dialog:focus-visible { outline: none; }
-  ::placeholder { color: var(--color-faint); opacity: 1; }
-  input[type="password"]::-ms-reveal { display: none; }
+  button,
+  select,
+  summary,
+  label[for],
+  [role="option"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  dialog:focus-visible {
+    outline: none;
+  }
+  ::placeholder {
+    color: var(--color-faint);
+    opacity: 1;
+  }
+  input[type="password"]::-ms-reveal {
+    display: none;
+  }
+}
+
+/* Older palette, only used to reproduce a few frames from /screens. */
+html[data-palette="beige"] {
+  --color-surface: #f3f2f0;
+  --color-line: #e6e3de;
+  --color-sidebar: #ffffff;
+  --color-sidebar-card: #fafaf8;
+  --color-sidebar-line: #e3e0db;
 }
 
 /* Motion: short and functional, off when the visitor asks for less. */
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-@keyframes slide-in { from { transform: translateX(100%); } }
-@keyframes drop-in { from { opacity: 0; transform: translateY(-12px); } }
-@keyframes fade { from { opacity: 0; } }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
 
-@utility animate-rise { animation: rise 180ms ease-out; }
-@utility animate-drop { animation: drop-in 220ms ease-out; }
+@utility animate-rise {
+  animation: rise 180ms ease-out;
+}
+@utility animate-drop {
+  animation: drop-in 220ms ease-out;
+}
 
-dialog.sheet[open] { animation: slide-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-dialog.modal[open] { animation: rise 180ms ease-out; }
-dialog[open]::backdrop { animation: fade 180ms ease-out; }
-dialog.sheet::backdrop { background: rgb(24 23 29 / 0.22); }
-dialog.modal::backdrop { background: rgb(24 23 29 / 0.45); }
+dialog.sheet[open] {
+  animation: slide-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog.modal[open] {
+  animation: rise 180ms ease-out;
+}
+dialog[open]::backdrop {
+  animation: fade 180ms ease-out;
+}
+dialog.sheet::backdrop {
+  background: rgb(24 23 29 / 0.22);
+}
+dialog.modal::backdrop {
+  background: rgb(24 23 29 / 0.45);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }

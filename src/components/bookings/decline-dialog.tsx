@@ -72,7 +72,8 @@ export function DeclineDialog({
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor={id} className="t13 font-semibold">
-            Message for {first} <span className="font-normal text-subtle">&nbsp;(optional)</span>
+            <span>Message for {first}</span>
+            <span className="ml-1.5 font-normal text-subtle">(optional)</span>
           </label>
           <p id={`${id}-hint`} className="text-[12px]/[17px] text-muted">
             {first} will see this. A short note on why helps.
@@ -99,7 +100,9 @@ export function DeclineDialog({
           <span className="t14 block font-medium text-ink">
             Send my booking link so {first} can pick another time
           </span>
-          <span className="t12 mt-0.5 block text-muted">They’ll see your open times for the next 30 days.</span>
+          <span className="t12 mt-0.5 block text-muted">
+            They’ll see your open times for the next 30 days.
+          </span>
         </Checkbox>
 
         <p className="flex items-center gap-2 rounded-[10px] bg-surface px-3 py-2.5 text-[12px]/[17px]">

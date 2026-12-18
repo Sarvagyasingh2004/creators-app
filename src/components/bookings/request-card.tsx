@@ -34,7 +34,7 @@ export function RequestCard({
       aria-label={`Call request from ${request.name}`}
       className={cx(
         "flex flex-col gap-3.5 rounded-[14px] border p-5",
-        selected ? "border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border-line",
+        selected ? "border-2 border-ink" : "border-line",
       )}
     >
       <div className="flex flex-wrap justify-between gap-x-3.5 gap-y-2">
@@ -80,21 +80,23 @@ export function RequestCard({
         {showQuote && <p className="text-[13px]/[19px] text-muted">&quot;{request.quote}&quot;</p>}
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-end gap-2.5">
         <button
           type="button"
           onClick={onView}
-          className="t13 mr-auto flex items-center gap-1 font-medium hover:text-ink hover:underline"
+          className="tap t13 mr-auto flex items-center whitespace-nowrap gap-1 font-medium hover:text-ink hover:underline"
         >
           View details
           <Icon name="CaretRight" size={12} />
         </button>
-        <Button variant="outline" size="sm" onClick={onDecline}>
-          Decline
-        </Button>
-        <Button size="sm" icon={showQuote ? "Check" : undefined} onClick={onAccept}>
-          Accept
-        </Button>
+        <div className="flex items-center gap-2.5">
+          <Button variant="outline" size="sm" onClick={onDecline}>
+            Decline
+          </Button>
+          <Button size="sm" icon={showQuote ? "Check" : undefined} onClick={onAccept}>
+            Accept
+          </Button>
+        </div>
       </div>
     </article>
   );

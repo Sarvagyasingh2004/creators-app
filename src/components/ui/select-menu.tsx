@@ -115,9 +115,7 @@ export function SelectMenu<T extends string | number>({
               );
             })}
           </div>
-          {footnote && (
-            <p className="t11 mt-0.5 border-t border-line pt-0.5 text-subtle">{footnote}</p>
-          )}
+          {footnote && <p className="t11 mt-0.5 border-t border-line pt-0.5 text-subtle">{footnote}</p>}
         </div>
       )}
     </div>

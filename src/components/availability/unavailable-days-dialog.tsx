@@ -66,7 +66,11 @@ export function UnavailableDaysDialog({
   }
 
   return (
-    <Dialog label="Add unavailable days" onClose={onClose} className="mt-[max(16px,min(60px,calc(50dvh-397px)))]! w-[560px]">
+    <Dialog
+      label="Add unavailable days"
+      onClose={onClose}
+      className="mt-[max(16px,min(60px,calc(50dvh-397px)))]! w-[560px]"
+    >
       <form
         className="flex flex-col gap-[18px] p-5 sm:p-7"
         onSubmit={(e) => {
@@ -77,7 +81,9 @@ export function UnavailableDaysDialog({
         <div className="flex gap-3">
           <div className="flex flex-1 flex-col gap-1">
             <h2 className="text-[20px]/[26px] font-semibold text-ink">Add unavailable days</h2>
-            <p className="t13 text-muted">Pick the days you’re not available. No one can book you on these days.</p>
+            <p className="t13 text-muted">
+              Pick the days you’re not available. No one can book you on these days.
+            </p>
           </div>
           <CloseButton onClick={onClose} className="mt-[3px] h-fit text-[14px]" />
         </div>
@@ -125,7 +131,7 @@ export function UnavailableDaysDialog({
                       (isStart || isEnd) && "bg-ink font-semibold text-white!",
                       isStart && "rounded-l-lg",
                       isEnd && "rounded-r-lg",
-                      inside && "bg-line font-semibold",
+                      inside && "bg-[#e2e0e6] font-semibold",
                     )}
                   >
                     {Number(date.slice(8))}
@@ -192,11 +198,7 @@ export function UnavailableDaysDialog({
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button
-            type="submit"
-            disabled={!from}
-            className="disabled:bg-[#eceae7] disabled:text-[#a09fa8]"
-          >
+          <Button type="submit" disabled={!from} className="disabled:bg-[#eceae7] disabled:text-[#a09fa8]">
             Add unavailable days
           </Button>
         </div>

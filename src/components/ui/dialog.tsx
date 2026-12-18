@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 
 /**
@@ -23,7 +23,9 @@ export function Dialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // A layout effect, so closing happens while the dialog is still on the page
+  // and the browser can hand focus back to the button that opened it.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     dialog.showModal();
@@ -80,7 +82,10 @@ export function CloseButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={cx("relative leading-none text-muted before:absolute before:-inset-3 hover:text-ink", className)}
+      className={cx(
+        "relative leading-none text-muted before:absolute before:-inset-3 hover:text-ink",
+        className,
+      )}
     >
       <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="m2 2 12 12M14 2 2 14" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />

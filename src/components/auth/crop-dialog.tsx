@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { SubmitButton } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
 
-const VIEW = 376; // preview square, in design pixels
-const RING = 280; // visible circle
+const VIEW = 376; // preview square in the design
+const RING_SHARE = 280 / VIEW; // visible circle, relative to the square
 const OUTPUT = 320; // saved photo
 const MAX_ZOOM = 3;
 
@@ -28,18 +28,29 @@ export function CropDialog({
   const preview = useRef<HTMLDivElement>(null);
   const drag = useRef<{ from: Point; start: Point } | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const [view, setView] = useState(VIEW);
   const [failed, setFailed] = useState(src === "failed");
   const [zoom, setZoom] = useState(1.48);
   const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
 
+  // The square shrinks on small phones, and the circle shrinks with it.
+  useEffect(() => {
+    const square = preview.current;
+    if (!square) return;
+    const observer = new ResizeObserver(() => setView(square.clientWidth));
+    observer.observe(square);
+    return () => observer.disconnect();
+  }, []);
+  const ring = view * RING_SHARE;
+
   // At zoom 1 the image just covers the circle.
-  const base = size ? RING / Math.min(size.w, size.h) : 1;
+  const base = size ? ring / Math.min(size.w, size.h) : 1;
 
   /** Keeps the circle covered by the photo at all times. */
   function clamp(point: Point, z: number): Point {
     if (!size) return point;
-    const limitX = Math.max(0, (size.w * base * z - RING) / 2);
-    const limitY = Math.max(0, (size.h * base * z - RING) / 2);
+    const limitX = Math.max(0, (size.w * base * z - ring) / 2);
+    const limitY = Math.max(0, (size.h * base * z - ring) / 2);
     return {
       x: Math.min(limitX, Math.max(-limitX, point.x)),
       y: Math.min(limitY, Math.max(-limitY, point.y)),
@@ -56,15 +67,15 @@ export function CropDialog({
     if (!image.current || !size) return;
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = OUTPUT;
-    const scale = (base * zoom * OUTPUT) / RING;
+    const scale = (base * zoom * OUTPUT) / ring;
     const w = size.w * scale;
     const h = size.h * scale;
     canvas
       .getContext("2d")
       ?.drawImage(
         image.current,
-        OUTPUT / 2 - w / 2 + (offset.x * OUTPUT) / RING,
-        OUTPUT / 2 - h / 2 + (offset.y * OUTPUT) / RING,
+        OUTPUT / 2 - w / 2 + (offset.x * OUTPUT) / ring,
+        OUTPUT / 2 - h / 2 + (offset.y * OUTPUT) / ring,
         w,
         h,
       );
@@ -86,7 +97,7 @@ export function CropDialog({
         </p>
 
         {failed ? (
-          <div className="flex aspect-square w-full max-w-[376px] flex-col items-center justify-center gap-3.5 rounded-xl bg-sand pb-7">
+          <div className="flex aspect-square w-full max-w-[376px] flex-col items-center justify-center gap-3.5 rounded-xl bg-sand pb-[9px]">
             <span className="grid size-14 place-items-center rounded-full bg-white text-error">
               <Icon name="Warning" size={28} />
             </span>
@@ -96,7 +107,7 @@ export function CropDialog({
           <>
             <div
               ref={preview}
-              className="relative size-[376px] max-w-full cursor-grab touch-none overflow-hidden rounded-xl bg-night select-none active:cursor-grabbing"
+              className="relative aspect-square w-full max-w-[376px] cursor-grab touch-none overflow-hidden rounded-xl bg-night select-none active:cursor-grabbing"
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
                 drag.current = { from: { x: e.clientX, y: e.clientY }, start: offset };
@@ -116,9 +127,7 @@ export function CropDialog({
                 src={src}
                 alt=""
                 draggable={false}
-                onLoad={(e) =>
-                  setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })
-                }
+                onLoad={(e) => setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
                 onError={() => setFailed(true)}
                 style={{
                   width: size ? size.w * base : undefined,
@@ -129,7 +138,7 @@ export function CropDialog({
               />
               <span
                 aria-hidden
-                style={{ width: RING, height: RING }}
+                style={{ width: ring, height: ring }}
                 className="pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full shadow-[inset_0_0_0_2px_#fff,0_0_0_400px_rgb(0_0_0/0.3)]"
               />
             </div>
@@ -159,11 +168,7 @@ export function CropDialog({
           >
             Cancel
           </button>
-          <SubmitButton
-            type="button"
-            onClick={failed ? onRetry : save}
-            className="w-[55%]! font-medium"
-          >
+          <SubmitButton type="button" onClick={failed ? onRetry : save} medium className="w-[55%]!">
             {failed ? "Try Again" : "Save Photo"}
           </SubmitButton>
         </div>
